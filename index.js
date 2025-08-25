@@ -63,25 +63,65 @@
 // }
 
 
+//  //////////////////////////////////
 
 
+// import express from 'express';
+// import { connectDB } from './connection.js';  
+// import latestRouter from './latestRoutes/dataRoute.js';
+// import route from './userRoutes/userRoutes.js';
+
+// const app = express();
+// app.use(express.json());
+
+// // CORS middleware FIRST
+// app.use((req, res, next) => {
+//   res.setHeader('Access-Control-Allow-Origin', '*');
+//   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+//   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+//   if (req.method === 'OPTIONS') {
+//     return res.status(200).end(); // Preflight response
+//   }
+//   next();
+// });
+
+// app.get('/', (req, res) => {
+//   res.send('TechMomentum Backend is running!');
+// });
+
+// // Routers AFTER CORS
+// app.use(latestRouter);
+// app.use(route);
+
+// if (!process.env.VERCEL) {
+//   const PORT = process.env.PORT || 5000;
+//   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// }
+
+// export default app;
+
+// //////////////////////////////////
 
 import express from 'express';
-import { connectDB } from './connection.js';  
+import dotenv from 'dotenv';
+import { connectDB } from './connection.js';
 import latestRouter from './latestRoutes/dataRoute.js';
 import route from './userRoutes/userRoutes.js';
+
+dotenv.config();
 
 const app = express();
 app.use(express.json());
 
-// CORS middleware FIRST
+// CORS middleware
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
   if (req.method === 'OPTIONS') {
-    return res.status(200).end(); // Preflight response
+    return res.status(200).end();
   }
   next();
 });
@@ -90,14 +130,21 @@ app.get('/', (req, res) => {
   res.send('TechMomentum Backend is running!');
 });
 
-// Routers AFTER CORS
+// Routes
 app.use(latestRouter);
 app.use(route);
 
+// ✅ Wait for DB before starting server
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 5000;
-  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on port ${PORT}`);
+    });
+  }).catch((err) => {
+    console.error('❌ Failed to connect to MongoDB', err);
+  });
 }
 
 export default app;
-

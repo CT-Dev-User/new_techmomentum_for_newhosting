@@ -140,10 +140,14 @@ latestRouter.post('/add-new-contact-us-form-data', createContactUsFormData);
 latestRouter.get('/get-new-contact-us-forms-data', authlogin, Super_Admin_or_Admin, getContactUsFormData);
 latestRouter.delete('/delete-new-contact-us-form/:id', authlogin, Super_Admin_or_Admin, deleteContactUsFormDataById);
 
-latestRouter.post('/add-new-contact-us-page-data', authlogin, Super_Admin_or_Admin, upload.single('buildingImg'), createContactUsData);
+// latestRouter.post('/add-new-contact-us-page-data', authlogin, Super_Admin_or_Admin, upload.single('buildingImg'), createContactUsData);
+latestRouter.post('/add-new-contact-us-page-data', upload.single('buildingImg'), createContactUsData);
 latestRouter.get('/get-new-contact-us-page-data', getContactUsData);
 latestRouter.put('/edit-new-contact-us-page-data/:id', authlogin, Super_Admin_or_Admin, upload.single('buildingImg'), updateContactUsDataById);
-latestRouter.delete('/delete-contact-us-page-data/:id', authlogin, Super_Admin_or_Admin, deleteContactUsDataById);
+// latestRouter.delete('/delete-contact-us-page-data/:id', authlogin, Super_Admin_or_Admin, deleteContactUsDataById);
+latestRouter.delete('/delete-contact-us-page-data/:id',deleteContactUsDataById);
+
+
 
 latestRouter.post('/add-query-data', createQueryData);
 latestRouter.get('/get-query-data', authlogin, Super_Admin_or_Admin, getAllQueryData);
